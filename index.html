@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case of the Damaged File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a real police case file, plain English, calm but gripping
+   IDEA: a manila case folder with suspect cards, statements and a printed system log
+   PICTURE: the suspect line-up board with mugshot cards students cross out themselves
+   COLOUR and TYPE: manila #e9dcb8, ink #1f1d1a, stamp red #b3261e; typewriter titles, Inter body, Plex Mono log
+   LAYOUT: one column of evidence sections under a sticky suspect board on wide screens */
+:root{color-scheme:light dark;--bg:light-dark(#efe6cc,#1c1a16);--card:light-dark(#fbf7ea,#2a2620);--ink:light-dark(#1f1d1a,#efe8d6);--mute:light-dark(#5f584b,#b5ab95);--line:light-dark(#cbbd96,#4a4436);--red:light-dark(#b3261e,#ff6b5e);--ok:light-dark(#1d6b3a,#6fd39a);--hi:light-dark(#fff1a8,#5a4d12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Special Elite","Courier New",monospace;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(24px,3.6vw,32px)}h3{font-size:19px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px)}
+button,select,textarea,input{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:var(--card);border-radius:6px;cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font-family:"Special Elite",monospace;padding:4px 12px;transform:rotate(-4deg);font-size:18px;margin-bottom:12px}
+.brief{background:var(--card);border:1px solid var(--line);padding:20px;border-radius:4px;box-shadow:4px 4px 0 var(--line)}
+.brief p{margin:.4em 0}
+.laptop{width:100%;height:auto;display:block}
+@media(max-width:760px){.top{grid-template-columns:1fr}}
+</style>
+<header class="wrap">
+  <div class="top">
+    <div>
+      <span class="stamp">CASE FILE 0478-4</span>
+      <h1>The Case of the Damaged Results File</h1>
+      <div class="brief">
+        <p><b>Friday, 14:07.</b> Mr Okafor's laptop froze. The file <b>results.csv</b>, with every Year 11 grade, cannot be opened any more.</p>
+        <p>Nine pieces of software were on the laptop that afternoon. One of them damaged the file.</p>
+        <p><b>Your job:</b> use what you know about software to find the culprit. Collect three clues, cross suspects off the board, then make your accusation and write your case report.</p>
+      </div>
+    </div>
+    <svg class="laptop" viewBox="0 0 420 300" role="img" aria-label="A frozen laptop showing a damaged file error">
+      <ellipse cx="210" cy="282" rx="190" ry="12" fill="var(--line)" opacity=".7"/>
+      <rect x="70" y="30" width="280" height="190" rx="10" fill="#2b2b2b"/>
+      <rect x="84" y="44" width="252" height="162" fill="#d9e2e8"/>
+      <rect x="84" y="44" width="252" height="20" fill="#9aa9b4"/>
+      <rect x="120" y="92" width="180" height="88" rx="4" fill="#fff" stroke="#b3261e" stroke-width="3"/>
+      <circle cx="148" cy="120" r="14" fill="#b3261e"/><path d="M141 113l14 14M155 113l-14 14" stroke="#fff" stroke-width="4"/>
+      <rect x="172" y="110" width="110" height="8" rx="2" fill="#555"/><rect x="172" y="124" width="80" height="8" rx="2" fill="#999"/>
+      <text x="210" y="164" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="13" fill="#b3261e">results.csv DAMAGED</text>
+      <path d="M30 220h360l26 50H4z" fill="#3a3a3a"/><path d="M30 220h360l6 12H24z" fill="#555"/>
+      <rect x="170" y="250" width="80" height="12" rx="3" fill="#2a2a2a"/>
+      <path d="M300 40l-30 60 26 10-28 70" stroke="#fff" stroke-width="3" fill="none" opacity=".85"/>
+      <rect x="250" y="236" width="150" height="40" fill="#f5e9a8" transform="rotate(-6 325 256)"/>
+      <text x="325" y="262" text-anchor="middle" font-family="Special Elite,monospace" font-size="14" fill="#1f1d1a" transform="rotate(-6 325 256)">Storage: 512 GB SSD</text>
+    </svg>
+  </div>
+  <p class="mute" style="font-size:13px;margin-top:14px">A made-up case for IGCSE Computer Science (0478), Topic 4: Software. No real people or files.</p>
+</header>
+
+<style>
+.board{background:var(--card);border-top:4px solid var(--ink);border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sus{position:relative;border:2px solid var(--line);border-radius:6px;padding:10px;background:var(--bg);text-align:center;cursor:pointer;min-height:44px;transition:opacity .2s}
+.sus svg{width:64px;height:64px;display:block;margin:0 auto 6px}
+.sus b{display:block;font-size:15px}.sus span{font-size:13px;color:var(--mute)}
+.sus.out{opacity:.45}.sus.out::after{content:"";position:absolute;inset:8px;background:linear-gradient(to top right,transparent 48%,var(--red) 48%,var(--red) 52%,transparent 52%)}
+.board .hint{font-size:14px;margin:0 0 12px}
+</style>
+<section class="board">
+  <div class="wrap" style="padding-block:24px">
+    <h2>Suspect board</h2>
+    <p class="hint mute">Tap a suspect to cross them off when your clues rule them out. Tap again to bring them back.</p>
+    <div class="grid" id="board"></div>
+  </div>
+</section>
+
+<style>
+.ev{border-bottom:1px dashed var(--line)}
+.tag{font-family:"Special Elite",monospace;color:var(--red);font-size:16px;margin-bottom:4px}
+.sort{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:6px;padding:8px 12px}
+.row.bad{border-color:var(--red)}.row.good{border-color:var(--ok)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font-weight:400;border-width:1px;padding:6px 12px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.check{margin-top:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.msg{font-weight:600}.msg.no{color:var(--red)}.msg.yes{color:var(--ok)}
+.clue{display:none;margin-top:16px;background:var(--hi);border:2px solid var(--ink);padding:14px 16px;border-radius:4px;font-family:"Special Elite",monospace;font-size:18px}
+.clue.show{display:block}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+</style>
+<section class="ev">
+  <div class="wrap">
+    <div class="tag">Evidence A</div>
+    <h2>The line-up: system or application?</h2>
+    <p>The police note says the culprit belongs to <b>one group</b> of software. Sort every suspect first. Think: does it run the computer, or does it help the user do a task?</p>
+    <div class="sort" id="sortA"></div>
+    <div class="check"><button id="chkA">Check my sorting</button><span class="msg" id="msgA" aria-live="polite"></span></div>
+    <div class="clue" id="clueA">Clue 1: The culprit is <u>system software</u>. Cross off every application on the board.</div>
+  </div>
+</section>
+
+<style>
+.st{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.stm{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.stm.bad{border-color:var(--red)}.stm.good{border-color:var(--ok)}
+.who{display:flex;gap:10px;align-items:center}
+.who svg{width:44px;height:44px;flex:none}
+.stm q{quotes:none;font-style:italic}
+</style>
+<section class="ev">
+  <div class="wrap">
+    <div class="tag">Evidence B</div>
+    <h2>Interview room: who is lying?</h2>
+    <p>Every suspect gave a statement. A statement is a <b>lie</b> if anything in it is wrong about how that software really works. Read carefully. One wrong word is enough.</p>
+    <div class="st" id="stB"></div>
+    <div class="check"><button id="chkB">Check my verdicts</button><span class="msg" id="msgB" aria-live="polite"></span></div>
+    <div class="clue" id="clueB">Clue 2: The culprit <u>lied</u> in the interview room. An honest suspect has nothing to hide.</div>
+  </div>
+</section>
+
+<style>
+.log{background:#141414;color:#d8f5d0;font-family:"IBM Plex Mono",monospace;font-size:14px;border-radius:6px;padding:14px;overflow-x:auto}
+.log table{border-collapse:collapse;width:100%;min-width:560px}
+.log td{padding:6px 8px;vertical-align:top;border-bottom:1px solid #2c2c2c}
+.log td:first-child{white-space:nowrap;color:#9fb89a}
+.log .w{color:#ffd36b}.log .e{color:#ff7a6e}
+.q3{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:16px}
+.q3 label{display:flex;flex-direction:column;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:6px;padding:12px}
+.q3 label.bad{border-color:var(--red)}.q3 label.good{border-color:var(--ok)}
+select{min-height:44px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);padding:6px}
+</style>
+<section class="ev">
+  <div class="wrap">
+    <div class="tag">Evidence C</div>
+    <h2>The system log</h2>
+    <p>The operating system keeps a log. It does not name the software, only the <b>process number</b> and <b>what it did</b>. Work out who each process is from what it does.</p>
+    <div class="log"><table id="logC"></table></div>
+    <div class="q3" id="q3"></div>
+    <div class="check"><button id="chkC">Check my log analysis</button><span class="msg" id="msgC" aria-live="polite"></span></div>
+    <div class="clue" id="clueC">Clue 3: The culprit is the process that was <u>working on results.csv</u> when the file was damaged.</div>
+  </div>
+</section>
+
+<style>
+.acc{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.verdict{display:none;margin-top:18px;background:var(--card);border:3px solid var(--red);padding:18px;border-radius:6px}
+.verdict.show{display:block}
+.rep{display:grid;gap:12px;margin-top:12px}
+.rep label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+textarea{min-height:80px;border:1px solid var(--ink);border-radius:6px;background:var(--card);padding:10px;resize:vertical}
+</style>
+<section>
+  <div class="wrap">
+    <div class="tag">Final step</div>
+    <h2>Make your accusation</h2>
+    <p>Only one suspect fits all three clues. Choose carefully: a detective who accuses the wrong suspect has to go back to the evidence.</p>
+    <div class="acc">
+      <select id="accuse" aria-label="Choose the culprit"><option value="">Choose the culprit…</option></select>
+      <button id="chkD">Accuse</button><span class="msg" id="msgD" aria-live="polite"></span>
+    </div>
+    <div class="verdict" id="verdict">
+      <h3>Case closed</h3>
+      <p><b>Deff the Defragmenter</b> damaged results.csv. Deff lied: a defragmenter puts the pieces of a file back together on a <b>hard disk drive</b>, where a read/write head has to move. A <b>solid-state drive</b> has no moving parts, so defragmenting it does not make it faster. It only adds extra writes, which wear out the memory cells. At 14:07:02 Deff (P7) was moving the blocks of results.csv. Seven seconds later the drive warned about worn blocks, and the file was damaged.</p>
+      <p><b>Red herring:</b> results.exe caused a software interrupt at 14:06:01. The operating system handled it and closed the program. The file was saved safely afterwards at 14:06:45, so that crash was not the cause.</p>
+    </div>
+    <h3 style="margin-top:28px">Case report</h3>
+    <p class="mute">Write in full sentences. Use the correct terms from Topic 4.</p>
+    <div class="rep">
+      <label>1. Why is the culprit system software and not application software?<textarea></textarea></label>
+      <label>2. Which statement was a lie, and what is the truth?<textarea></textarea></label>
+      <label>3. Which lines in the log prove it? Give the times.<textarea></textarea></label>
+      <label>4. Connie the Compiler also lied. Explain why Connie is innocent of damaging the file.<textarea></textarea></label>
+      <label>5. Explain what the operating system did at 14:06:01. Use the words interrupt and interrupt service routine.<textarea></textarea></label>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const ico={
+os:'<rect x="8" y="12" width="48" height="32" rx="3" fill="#3b5b78"/><rect x="12" y="16" width="40" height="24" fill="#cfe3f2"/><rect x="26" y="44" width="12" height="6" fill="#3b5b78"/><rect x="18" y="50" width="28" height="4" rx="2" fill="#3b5b78"/>',
+av:'<path d="M32 6l22 8v16c0 14-10 23-22 28C20 53 10 44 10 30V14z" fill="#2f6b4a"/><path d="M22 31l7 7 14-15" stroke="#fff" stroke-width="5" fill="none"/>',
+df:'<rect x="8" y="8" width="48" height="48" rx="4" fill="#7a5a2f"/><g fill="#f0d48a"><rect x="13" y="13" width="10" height="10"/><rect x="27" y="13" width="10" height="10"/><rect x="41" y="27" width="10" height="10"/><rect x="13" y="41" width="10" height="10"/></g><path d="M30 34l8 8M38 34l-8 8" stroke="#b3261e" stroke-width="3"/>',
+co:'<rect x="10" y="10" width="30" height="40" rx="2" fill="#efe6cc" stroke="#444" stroke-width="2"/><path d="M15 18h20M15 25h20M15 32h14" stroke="#444" stroke-width="2"/><path d="M42 22l10 8-10 8z" fill="#444"/><rect x="44" y="40" width="14" height="16" fill="#3b5b78"/>',
+in:'<path d="M12 14h30a6 6 0 016 6v14a6 6 0 01-6 6H26l-10 9v-9h-4a6 6 0 01-6-6V20a6 6 0 016-6z" fill="#5a4a7a"/><path d="M16 24h22M16 31h14" stroke="#fff" stroke-width="3"/>',
+dr:'<rect x="10" y="22" width="44" height="20" rx="3" fill="#555"/><rect x="18" y="10" width="28" height="14" fill="#ddd"/><rect x="18" y="38" width="28" height="16" fill="#fff" stroke="#555" stroke-width="2"/><circle cx="48" cy="29" r="3" fill="#6fd39a"/>',
+ss:'<rect x="8" y="10" width="48" height="44" rx="3" fill="#fff" stroke="#2f6b4a" stroke-width="3"/><path d="M8 22h48M8 34h48M8 46h48M24 10v44M40 10v44" stroke="#2f6b4a" stroke-width="2"/>',
+wb:'<circle cx="32" cy="32" r="22" fill="#3b78a8"/><path d="M10 32h44M32 10c-9 10-9 34 0 44M32 10c9 10 9 34 0 44" stroke="#fff" stroke-width="2.5" fill="none"/>',
+pe:'<path d="M10 50l10-22 10 12 8-10 16 20z" fill="#a8643b"/><circle cx="44" cy="18" r="7" fill="#e8b23a"/><rect x="6" y="8" width="52" height="48" rx="3" fill="none" stroke="#555" stroke-width="3"/>'
+};
+const S=[
+{id:'os',n:'Ozzy',r:'Operating system',t:'sys',lie:0,s:'I was busy all afternoon. I managed the memory, kept the files organised and handled every interrupt. When an interrupt came, I paused what I was doing, ran the right interrupt service routine, then carried on.'},
+{id:'av',n:'Vera',r:'Anti-virus',t:'sys',lie:0,s:'I am utility software. I scan files and compare them with a list of known viruses. Anything suspicious goes into quarantine. I never touched results.csv.'},
+{id:'df',n:'Deff',r:'Disk defragmenter',t:'sys',lie:1,s:'I am utility software. Every afternoon I tidy the solid-state drive by moving the pieces of each file next to each other. This makes a solid-state drive much faster.'},
+{id:'co',n:'Connie',r:'Compiler',t:'sys',lie:1,s:'I translated results.py today. I go through the code one line at a time, and I stop as soon as I find the first error.'},
+{id:'in',n:'Iggy',r:'Interpreter',t:'sys',lie:0,s:'Nobody used me today. If they had, I would translate and run the code line by line, and stop at the first error. I never make an executable file.'},
+{id:'dr',n:'Pip',r:'Printer driver',t:'sys',lie:1,s:'I am an app Mr Okafor opens when he wants to print. Without me, the printer would still work, just a bit slower.'},
+{id:'ss',n:'Cella',r:'Spreadsheet',t:'app',lie:0,s:'I am application software. I help the user do a task. Mr Okafor typed the Year 11 grades into me.'},
+{id:'wb',n:'Bram',r:'Web browser',t:'app',lie:1,s:'I am system software. I provide the services the computer needs to run, like managing memory.'},
+{id:'pe',n:'Pixel',r:'Photo editor',t:'app',lie:0,s:'I run on the operating system. I cannot talk to the hardware by myself; the operating system does that for me.'}
+];
+const svg=id=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ico[id]}</svg>`;
+const $=id=>document.getElementById(id);
+
+$('board').innerHTML=S.map(x=>`<div class="sus" role="button" tabindex="0" aria-pressed="false" data-id="${x.id}">${svg(x.id)}<b>${x.n}</b><span>${x.r}</span></div>`).join('');
+$('board').addEventListener('click',e=>{const c=e.target.closest('.sus');if(!c)return;c.classList.toggle('out');c.setAttribute('aria-pressed',c.classList.contains('out'))});
+$('board').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.sus')){e.preventDefault();e.target.click()}});
+
+const seg=(name,opts)=>`<div class="seg" data-name="${name}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div>`;
+document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;b.parentElement.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));b.parentElement.dataset.val=b.dataset.v});
+
+$('sortA').innerHTML=S.map(x=>`<div class="row" data-id="${x.id}"><div><b>${x.n}</b> <span class="mute">the ${x.r.toLowerCase()}</span></div>${seg('a'+x.id,[['sys','System software'],['app','Application software']])}</div>`).join('');
+$('stB').innerHTML=S.map(x=>`<div class="stm" data-id="${x.id}"><div class="who">${svg(x.id)}<div><b>${x.n}</b><br><span class="mute">${x.r}</span></div></div><q>${x.s}</q>${seg('b'+x.id,[['0','Telling the truth'],['1','Lying']])}</div>`).join('');
+
+const L=[
+['13:58:02','Power on. Instructions stored in ROM run. The bootloader loads the operating system into RAM.',''],
+['13:58:40','User "okafor" logged in. Password checked against the user account.',''],
+['14:01:15','P3: results.csv opened. User typed grades into cells B2 to F31.',''],
+['14:03:20','P4: Read the whole of results.py. Created results.exe. Error report: 0 errors.',''],
+['14:04:05','INTERRUPT: printer out of paper.','w'],
+['14:04:06','P5: Converted the print job into commands the printer understands.',''],
+['14:05:30','P2: Compared results.exe with the list of known viruses. No threat found.',''],
+['14:06:01','INTERRUPT: results.exe tried to divide by zero. Process paused. Interrupt service routine run. results.exe closed.','w'],
+['14:06:45','INTERRUPT: key pressed (Ctrl + S). results.csv saved.','w'],
+['14:07:02','P7: Splitting results.csv into blocks. Moving the blocks to new places on the drive.',''],
+['14:07:09','WARNING: solid-state drive reports worn memory blocks 4410 to 4415.','w'],
+['14:07:12','ERROR: results.csv cannot be opened. File damaged.','e'],
+['14:07:13','SYSTEM FROZEN.','e']
+];
+$('logC').innerHTML=L.map(([t,m,c])=>`<tr><td>${t}</td><td class="${c}">${m}</td></tr>`).join('');
+
+const opt=S.map(x=>`<option value="${x.id}">${x.n} (${x.r})</option>`).join('');
+const Q=[
+{k:'P2',a:'av',l:'Who is process P2?',o:opt},
+{k:'P4',a:'co',l:'Who is process P4?',o:opt},
+{k:'P5',a:'dr',l:'Who is process P5?',o:opt},
+{k:'P7',a:'df',l:'Who is process P7?',o:opt},
+{k:'i1',a:'hw',l:'14:04:05 printer out of paper is a…',o:'<option value="hw">Hardware interrupt</option><option value="sw">Software interrupt</option>'},
+{k:'i2',a:'sw',l:'14:06:01 divide by zero is a…',o:'<option value="hw">Hardware interrupt</option><option value="sw">Software interrupt</option>'},
+{k:'i3',a:'hw',l:'14:06:45 key pressed is a…',o:'<option value="hw">Hardware interrupt</option><option value="sw">Software interrupt</option>'},
+{k:'sv',a:'yes',l:'Was results.csv still safe after results.exe crashed?',o:'<option value="yes">Yes, it was saved after the crash</option><option value="no">No, the crash damaged it</option>'}
+];
+$('q3').innerHTML=Q.map(q=>`<label data-k="${q.k}">${q.l}<select><option value="">Choose…</option>${q.o}</select></label>`).join('');
+
+const report=(msg,ok,n,tot,clue)=>{msg.textContent=ok?'All correct. Clue unlocked.':`${n} of ${tot} correct. Red boxes need another look.`;msg.className='msg '+(ok?'yes':'no');if(ok)$(clue).classList.add('show')};
+$('chkA').onclick=()=>{let n=0;document.querySelectorAll('#sortA .row').forEach(r=>{const x=S.find(s=>s.id===r.dataset.id),v=r.querySelector('.seg').dataset.val,g=v===x.t;n+=g;r.className='row '+(g?'good':'bad')});report($('msgA'),n===S.length,n,S.length,'clueA')};
+$('chkB').onclick=()=>{let n=0;document.querySelectorAll('#stB .stm').forEach(r=>{const x=S.find(s=>s.id===r.dataset.id),v=r.querySelector('.seg').dataset.val,g=v===String(x.lie);n+=g;r.className='stm '+(g?'good':'bad')});report($('msgB'),n===S.length,n,S.length,'clueB')};
+$('chkC').onclick=()=>{let n=0;document.querySelectorAll('#q3 label').forEach(l=>{const q=Q.find(z=>z.k===l.dataset.k),g=l.querySelector('select').value===q.a;n+=g;l.className=g?'good':'bad'});report($('msgC'),n===Q.length,n,Q.length,'clueC')};
+
+$('accuse').innerHTML+=opt;
+const wrong={co:'Connie lied, but look at the log again. When was Connie\'s process last working, and was the file still safe after that?',dr:'Pip lied, but Pip\'s process only handled the print job. Did it touch results.csv?',wb:'Check Clue 1 again.',av:'Vera told the truth. Check Clue 2.',os:'Ozzy told the truth. Check Clue 2.',in:'Iggy told the truth. Check Clue 2.',ss:'Check Clue 1 again.',pe:'Check Clue 1 again.'};
+$('chkD').onclick=()=>{const v=$('accuse').value;if(!v){$('msgD').textContent='Choose a suspect first.';$('msgD').className='msg no';return}
+ if(v==='df'){$('msgD').textContent='Correct!';$('msgD').className='msg yes';$('verdict').classList.add('show')}
+ else{$('msgD').textContent='Not enough evidence. '+wrong[v];$('msgD').className='msg no';$('verdict').classList.remove('show')}};
+}
+</script>
+</body>
+</html>
